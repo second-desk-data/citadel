@@ -1,0 +1,23 @@
+title: Burst of Failed Login or API Attempts From One Source, Correlation Form
+id: 5b1f0d3a-7c2e-4f6a-9d21-000000000006
+status: test
+description: The correlation form of the burst rule, for Sigma tooling that expresses counting as a correlation between rules instead of an aggregation inside one rule. Use this file or the aggregation form in failed_attempt_burst.yml, not both, or every burst will alert twice.
+references:
+  - FBI FLASH-20261113-001, November 13 2026
+author: Second Desk
+date: 2026-11-30
+logsource:
+  category: webserver
+correlation:
+  type: event_count
+  rules:
+    - artex_failed_attempt_burst
+  group-by:
+    - c-ip
+  timespan: 5m
+  condition:
+    gte: 40
+level: medium
+tags:
+  - artex
+  - credential-access

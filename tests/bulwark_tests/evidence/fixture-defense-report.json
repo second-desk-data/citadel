@@ -1,0 +1,394 @@
+{
+  "check": "defense_report",
+  "target": "http://127.0.0.1:36281",
+  "generated_at": "2026-12-01T05:49:30.846799+00:00",
+  "summary": {
+    "total_findings": 13,
+    "by_severity": {
+      "high": 2,
+      "medium": 5,
+      "low": 6
+    }
+  },
+  "findings": [
+    {
+      "check": "secret_scan",
+      "severity": "high",
+      "title": "Possible hardcoded secret in http://127.0.0.1:36281/static/app.js",
+      "detail": "Pattern aws_access_key_id matched on line 2. Value seen: AKI***01 (length 20). Agents and scanners read public code first, and a key in a public file has to be treated as public.",
+      "fix": "Move the secret out of shipped code into server side configuration, rotate the exposed value, and rebuild so the old value leaves the public files."
+    },
+    {
+      "check": "secret_scan",
+      "severity": "medium",
+      "title": "Possible hardcoded secret in http://127.0.0.1:36281",
+      "detail": "Pattern secret_assignment matched on line 5. Value seen: hun***al (length 16). Agents and scanners read public code first, and a key in a public file has to be treated as public.",
+      "fix": "Move the secret out of shipped code into server side configuration, rotate the exposed value, and rebuild so the old value leaves the public files."
+    },
+    {
+      "check": "api_surface_check",
+      "severity": "medium",
+      "title": "Route answers with no authentication: /api/users",
+      "detail": "A plain request to http://127.0.0.1:36281/api/users returned content (status 200, application/json, 35 bytes) with no login challenge. Automated intruders inventory exactly these routes in the first minutes of an attack.",
+      "fix": "Put the route behind authentication, or take it off the public site if the public does not need it. Health and status routes should return as little as possible."
+    },
+    {
+      "check": "api_surface_check",
+      "severity": "low",
+      "title": "Route answers with no authentication: /api/health",
+      "detail": "A plain request to http://127.0.0.1:36281/api/health returned content (status 200, application/json, 16 bytes) with no login challenge. Automated intruders inventory exactly these routes in the first minutes of an attack.",
+      "fix": "Put the route behind authentication, or take it off the public site if the public does not need it. Health and status routes should return as little as possible."
+    },
+    {
+      "check": "sourcemap_check",
+      "severity": "medium",
+      "title": "Source map publicly reachable for http://127.0.0.1:36281/static/app.js",
+      "detail": "Anyone can download http://127.0.0.1:36281/static/app.js.map and read the original source, including comments, internal route names, and anything left in the code by mistake.",
+      "fix": "Stop publishing source maps with the production build, or serve them only to your own team."
+    },
+    {
+      "check": "console_exposure_check",
+      "severity": "high",
+      "title": "Agent console appears exposed at http://127.0.0.1:36281/console",
+      "detail": "The page answers on the public address and contains the marker artex. An exposed agent console hands whoever finds it the controls of the agent.",
+      "fix": "Take the console off the public address, or put it behind a VPN and strong login with multi factor authentication."
+    },
+    {
+      "check": "header_check",
+      "severity": "medium",
+      "title": "Content Security Policy header missing",
+      "detail": "The response from http://127.0.0.1:36281 did not include a content-security-policy header.",
+      "fix": "Add a Content-Security-Policy header that lists where scripts and other content may load from."
+    },
+    {
+      "check": "header_check",
+      "severity": "medium",
+      "title": "Strict Transport Security header missing",
+      "detail": "The response from http://127.0.0.1:36281 did not include a strict-transport-security header.",
+      "fix": "Add the Strict-Transport-Security header so browsers only ever talk to the site over HTTPS."
+    },
+    {
+      "check": "header_check",
+      "severity": "low",
+      "title": "Permissions Policy header missing",
+      "detail": "The response from http://127.0.0.1:36281 did not include a permissions-policy header.",
+      "fix": "Add a Permissions-Policy header that turns off browser features the site does not use."
+    },
+    {
+      "check": "header_check",
+      "severity": "low",
+      "title": "Referrer Policy header missing",
+      "detail": "The response from http://127.0.0.1:36281 did not include a referrer-policy header.",
+      "fix": "Add a Referrer-Policy header so the site controls what address information leaks to other sites."
+    },
+    {
+      "check": "header_check",
+      "severity": "low",
+      "title": "Software version disclosed in server header",
+      "detail": "The server header announces BaseHTTP/0.6 Python/3.12.3. Exact versions tell an intruder which known flaws to try first.",
+      "fix": "Configure the server to send the header without a version number, or not at all."
+    },
+    {
+      "check": "header_check",
+      "severity": "low",
+      "title": "X Content Type Options header missing",
+      "detail": "The response from http://127.0.0.1:36281 did not include a x-content-type-options header.",
+      "fix": "Add X-Content-Type-Options with the value nosniff."
+    },
+    {
+      "check": "header_check",
+      "severity": "low",
+      "title": "X Frame Options header missing",
+      "detail": "The response from http://127.0.0.1:36281 did not include a x-frame-options header.",
+      "fix": "Add X-Frame-Options, or a frame ancestors rule in the Content Security Policy, so other sites cannot frame your pages."
+    }
+  ],
+  "fix_list": [
+    {
+      "order": 1,
+      "severity": "high",
+      "title": "Possible hardcoded secret in http://127.0.0.1:36281/static/app.js",
+      "fix": "Move the secret out of shipped code into server side configuration, rotate the exposed value, and rebuild so the old value leaves the public files."
+    },
+    {
+      "order": 2,
+      "severity": "medium",
+      "title": "Possible hardcoded secret in http://127.0.0.1:36281",
+      "fix": "Move the secret out of shipped code into server side configuration, rotate the exposed value, and rebuild so the old value leaves the public files."
+    },
+    {
+      "order": 3,
+      "severity": "medium",
+      "title": "Route answers with no authentication: /api/users",
+      "fix": "Put the route behind authentication, or take it off the public site if the public does not need it. Health and status routes should return as little as possible."
+    },
+    {
+      "order": 4,
+      "severity": "low",
+      "title": "Route answers with no authentication: /api/health",
+      "fix": "Put the route behind authentication, or take it off the public site if the public does not need it. Health and status routes should return as little as possible."
+    },
+    {
+      "order": 5,
+      "severity": "medium",
+      "title": "Source map publicly reachable for http://127.0.0.1:36281/static/app.js",
+      "fix": "Stop publishing source maps with the production build, or serve them only to your own team."
+    },
+    {
+      "order": 6,
+      "severity": "high",
+      "title": "Agent console appears exposed at http://127.0.0.1:36281/console",
+      "fix": "Take the console off the public address, or put it behind a VPN and strong login with multi factor authentication."
+    },
+    {
+      "order": 7,
+      "severity": "medium",
+      "title": "Content Security Policy header missing",
+      "fix": "Add a Content-Security-Policy header that lists where scripts and other content may load from."
+    },
+    {
+      "order": 8,
+      "severity": "medium",
+      "title": "Strict Transport Security header missing",
+      "fix": "Add the Strict-Transport-Security header so browsers only ever talk to the site over HTTPS."
+    },
+    {
+      "order": 9,
+      "severity": "low",
+      "title": "Permissions Policy header missing",
+      "fix": "Add a Permissions-Policy header that turns off browser features the site does not use."
+    },
+    {
+      "order": 10,
+      "severity": "low",
+      "title": "Referrer Policy header missing",
+      "fix": "Add a Referrer-Policy header so the site controls what address information leaks to other sites."
+    },
+    {
+      "order": 11,
+      "severity": "low",
+      "title": "Software version disclosed in server header",
+      "fix": "Configure the server to send the header without a version number, or not at all."
+    },
+    {
+      "order": 12,
+      "severity": "low",
+      "title": "X Content Type Options header missing",
+      "fix": "Add X-Content-Type-Options with the value nosniff."
+    },
+    {
+      "order": 13,
+      "severity": "low",
+      "title": "X Frame Options header missing",
+      "fix": "Add X-Frame-Options, or a frame ancestors rule in the Content Security Policy, so other sites cannot frame your pages."
+    }
+  ],
+  "details": {
+    "secret_scan": {
+      "files_scanned": [
+        "http://127.0.0.1:36281",
+        "http://127.0.0.1:36281 (inline script)",
+        "http://127.0.0.1:36281/static/app.js"
+      ]
+    },
+    "api_surface_check": {
+      "routes": [
+        {
+          "route": "/api",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/api/v1",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/api/users",
+          "status": 200,
+          "auth_required": false,
+          "answers_without_auth": true,
+          "content_type": "application/json"
+        },
+        {
+          "route": "/api/user",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/api/admin",
+          "status": 401,
+          "auth_required": true,
+          "answers_without_auth": false,
+          "content_type": ""
+        },
+        {
+          "route": "/api/config",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/api/settings",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/api/health",
+          "status": 200,
+          "auth_required": false,
+          "answers_without_auth": true,
+          "content_type": "application/json"
+        },
+        {
+          "route": "/api/status",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/api/metrics",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/metrics",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/api/docs",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/swagger",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/swagger.json",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/openapi.json",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/api/openapi.json",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/graphql",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/.env",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/.git/config",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/config.json",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/actuator/env",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        },
+        {
+          "route": "/actuator/health",
+          "status": 404,
+          "auth_required": false,
+          "answers_without_auth": false,
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    "sourcemap_check": {
+      "scripts": [
+        {
+          "script": "http://127.0.0.1:36281/static/app.js",
+          "map_reachable": true,
+          "map_url": "http://127.0.0.1:36281/static/app.js.map"
+        }
+      ]
+    },
+    "console_exposure_check": {
+      "probes": [
+        {
+          "url": "http://127.0.0.1:36281/",
+          "status": 200,
+          "marker": "",
+          "title": "Fixture Shop"
+        },
+        {
+          "url": "http://127.0.0.1:36281/console",
+          "status": 200,
+          "marker": "artex",
+          "title": "ARTEX Agent Console"
+        }
+      ]
+    },
+    "header_check": {
+      "present": {
+        "strict-transport-security": null,
+        "content-security-policy": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "referrer-policy": null,
+        "permissions-policy": null
+      },
+      "status": 200
+    }
+  },
+  "notes": [
+    "Leaked credential checks need records only you hold. This tool does not query any outside breach service, so compare your account lists against your own records yourself.",
+    "Patch level cannot be proven by read only checks. Version disclosure findings point at where to look; confirm patch levels on the host itself.",
+    "Every check in this report ran with plain read only requests against the address you supplied. Run it only against systems you own or are authorized to test."
+  ]
+}

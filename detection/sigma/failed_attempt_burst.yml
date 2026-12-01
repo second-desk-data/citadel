@@ -1,0 +1,21 @@
+title: Burst of Failed Login or API Attempts From One Source
+name: artex_failed_attempt_burst
+id: 5b1f0d3a-7c2e-4f6a-9d21-000000000002
+status: test
+description: Detects one source piling up failed authentication or authorization responses in a short window. Agent driven intruders iterate fast, trying small variations one after another, so the failures arrive in a dense burst that human typing does not produce. Tune the threshold to your traffic before relying on it.
+references:
+  - FBI FLASH-20261113-001, November 13 2026
+author: Second Desk
+date: 2026-11-30
+logsource:
+  category: webserver
+detection:
+  selection:
+    http_status_code:
+      - 401
+      - 403
+  condition: selection | count() by c-ip > 40
+level: medium
+tags:
+  - artex
+  - credential-access

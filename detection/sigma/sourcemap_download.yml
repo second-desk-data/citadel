@@ -1,0 +1,20 @@
+title: Source Map Downloaded From the Public Site
+id: 5b1f0d3a-7c2e-4f6a-9d21-000000000004
+status: test
+description: Detects a source map file being fetched from the web server. One known ARTEX habit is downloading a site source maps and then calling the internal API routes the source reveals. A single map download is a weak signal on its own. Treat it as the first half of a two step hunt. The queries document in this pack carries the full sequence search that pairs a map download with later calls to internal routes from the same source.
+references:
+  - FBI FLASH-20261113-001, November 13 2026
+author: Second Desk
+date: 2026-11-30
+logsource:
+  category: webserver
+detection:
+  selection:
+    http_request_uri|endswith: '.js.map'
+  condition: selection
+falsepositives:
+  - Your own developers debugging with browser tools. Their addresses are few and known.
+level: low
+tags:
+  - artex
+  - recon

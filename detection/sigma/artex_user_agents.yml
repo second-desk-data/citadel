@@ -1,0 +1,22 @@
+title: ARTEX Style Agent User Agent Seen in Web Logs
+id: 5b1f0d3a-7c2e-4f6a-9d21-000000000001
+status: test
+description: Detects the published user agent strings of ARTEX style agent frameworks in web server or proxy logs. A hit means agent tooling touched the site. It is a scouting sign, not proof of a break in.
+references:
+  - FBI FLASH-20261113-001, November 13 2026
+author: Second Desk
+date: 2026-11-30
+logsource:
+  category: webserver
+detection:
+  selection:
+    http_user_agent|contains:
+      - 'norma/0.4'
+      - 'artex-enrich/1.0'
+  condition: selection
+falsepositives:
+  - Your own authorized security testing using the same tooling. Tag that testing in advance.
+level: high
+tags:
+  - artex
+  - recon

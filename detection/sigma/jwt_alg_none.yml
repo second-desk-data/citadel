@@ -1,0 +1,20 @@
+title: JWT With Alg None Presented to the Service
+id: 5b1f0d3a-7c2e-4f6a-9d21-000000000005
+status: test
+description: Detects a JSON Web Token whose header declares the algorithm none arriving in an Authorization header. The string matched here is the opening of the encoded token header that carries alg none. A service should never accept such a token, and somebody sending one is testing whether yours does. If your platform decodes token headers into its logs, match on the decoded alg field instead, as the notes in this pack explain.
+references:
+  - FBI FLASH-20261113-001, November 13 2026
+author: Second Desk
+date: 2026-11-30
+logsource:
+  category: webserver
+detection:
+  selection:
+    http_authorization|contains: 'eyJhbGciOiJub25l'
+  condition: selection
+falsepositives:
+  - Your own token test suites. Tag them or run them from a known address.
+level: high
+tags:
+  - artex
+  - credential-access

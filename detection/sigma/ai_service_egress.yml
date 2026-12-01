@@ -1,0 +1,25 @@
+title: Server Reaching Out to AI Service Domains
+id: 5b1f0d3a-7c2e-4f6a-9d21-000000000003
+status: test
+description: Detects DNS lookups for AI service domains coming from inside your network. The FBI advisory on ARTEX lists unexpected outbound connections from compromised systems to AI services as a sign to hunt for. A server with no business calling an AI service that starts calling one has some explaining to do. Baseline first. Hosts that run your own approved AI tooling belong on an allow list, not in this alert.
+references:
+  - FBI FLASH-20261113-001, November 13 2026
+author: Second Desk
+date: 2026-11-30
+logsource:
+  category: dns
+detection:
+  selection:
+    query|endswith:
+      - 'api.anthropic.com'
+      - 'api.deepseek.com'
+      - 'open.bigmodel.cn'
+      - 'api.x.ai'
+      - 'api.openai.com'
+  condition: selection
+falsepositives:
+  - Approved AI integrations, chat widgets, and developer workstations. Scope the rule to server segments to keep it quiet and useful.
+level: medium
+tags:
+  - artex
+  - command-and-control

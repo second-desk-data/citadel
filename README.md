@@ -104,3 +104,10 @@ Know the limits before you rely on it. Every check here is read only, so a clear
 ## License
 
 MIT. The code is open; what a purchase buys is the finished package, the setup help, and the support.
+
+
+## More from Second Desk
+
+- Data catalog and marketplace, 203,545 listings across 32 families: https://seconddesk.onrender.com
+- US business filings API, 5.8 million plus records, plans and keys on the site: https://seconddesk.onrender.com
+- Everything I publish, in one place: https://github.com/second-desk-data

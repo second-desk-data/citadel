@@ -1,10 +1,16 @@
 # Second Desk Citadel
 
-The combined security suite: check a tool before you install it, audit the site it runs beside, pin the tool so a later change cannot slip past quietly, and recheck on a rhythm so you watch the findings close. One MCP server, eighteen tools, one verdict.
+The combined security suite for MCP setups: check a tool before you install it, audit the site it runs beside, pin the tool so a later change cannot slip past quietly, and recheck on a rhythm so you watch the findings close. One MCP server, eighteen tools, one verdict.
 
 I built two security servers before this one. Trust checks a tool at the door: it verifies sealed capsules, audits MCP config files, and scans downloaded packages before anything runs. Bulwark audits a live site for the weaknesses AI attack agents walk through, and it carries a detection pack and a canary kit. Every operator I talked to needed both halves, plus two things neither server had. A tool that passed on Monday could be a different tool on Friday, and nothing noticed. And a scan is a photograph, where what you want is a watch. Citadel is the fusion: both engines in one server, a pinning layer that turns a checked folder into a watched folder, and a recheck layer that diffs every new assessment against the last one and names what got fixed, what is new, and what is still open.
 
 The numbers up front, all of them from the test record in this repo: eighteen tools in one server. Seventy seven tests across four suites, all passing: the Trust engine suite (16), the Bulwark server suite (38), the canary suite (11), and the Citadel suite for the new layers (12). Against a throwaway fixture site with planted weaknesses and a fixture package with planted problems, one full_assessment call returned eighteen findings across the install gate and the surface layers, and a string search over the whole output confirmed no planted secret value appears anywhere in it.
+
+## Get it
+
+Citadel is $149, one time, on Gumroad: https://deskside.gumroad.com/l/ldearb
+
+The code in this repo is MIT licensed and open. What a purchase buys is the finished package, with the full test record inside the download so you can check every result yourself, plus setup help and my support when something does not run the way the guide says it should.
 
 ## Tools
 
@@ -108,6 +114,6 @@ MIT. The code is open; what a purchase buys is the finished package, the setup h
 
 ## More from Second Desk
 
-- Data catalog and marketplace, 203,545 listings across 32 families: https://seconddesk.onrender.com
+- Data catalog and marketplace, 186,725 listings across 32 families: https://seconddesk.onrender.com
 - US business filings API, 5.8 million plus records, plans and keys on the site: https://seconddesk.onrender.com
 - Everything I publish, in one place: https://github.com/second-desk-data
